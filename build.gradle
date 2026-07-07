@@ -1,0 +1,46 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id "me.champeau.jmh" version "0.7.3"
+}
+
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            from components.java
+
+            groupId = 'me.tr.jgot'
+            artifactId = 'jgot'
+            version = '0.0.0'
+        }
+    }
+}
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+}
+
+dependencies {
+    implementation('me.tr.trlogger:logger:2.2.5-fix')
+    implementation('me.tr.utilities:utilities:1.0.0')
+//    implementation('io.github.classgraph:classgraph:4.8.184')
+
+    compileOnly('org.jetbrains:annotations:24.1.0')
+
+    testImplementation('org.junit.jupiter:junit-jupiter:5.10.0')
+    testRuntimeOnly('org.junit.platform:junit-platform-launcher')
+}
+
+test {
+    useJUnitPlatform()
+}
+
+jmh {
+    benchmarkMode = ['thrpt', 'avgt']
+    iterations = 5
+    warmupIterations = 3
+    fork = 2
+    resultFormat = 'JSON'
+}

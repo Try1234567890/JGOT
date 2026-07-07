@@ -1,0 +1,8 @@
+.idea
+build
+src/main/test
+src/main/resources
+.gradle/
+annotations/
+README.md
+dc.md
